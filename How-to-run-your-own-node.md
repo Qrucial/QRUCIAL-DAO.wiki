@@ -12,7 +12,7 @@ Environment: Non-root user.
 
 ## Running test node using docker (limited performance)
 
-You only need docker to be installed. Everything else will be running inside the container.
+You only need docker to be installed. Everything else will be running inside the container. If you want to expose ports, you need the `--expose` option, eg. `--expose=9944` at the docker run command.
 
 ```
 # Building the docker image (Main branch)
