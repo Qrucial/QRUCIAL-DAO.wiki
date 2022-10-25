@@ -2,7 +2,6 @@
 
 Please get your system ready using the [Running your QDAO node (dev release)](https://github.com/Qrucial/QRUCIAL-DAO/wiki/How-to-run-your-own-node) guide.
 
-
 # Testing Tools
 
 [Substrate Frontend Template - you can access QDAO node through the template frontend](https://github.com/substrate-developer-hub/substrate-front-end-template)
