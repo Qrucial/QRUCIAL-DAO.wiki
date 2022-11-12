@@ -9,16 +9,16 @@ Please get your system ready using the [Running your QDAO node (dev release)](ht
 [Polkadot JS](https://polkadot.js.org/apps/#/extrinsics) - Send signed extrinsics, test execution and auditor signup/challenges. List below.
 
 ```
-        pub fn tool_exec_req
-        pub fn tool_exec_cancel_invalid
-        pub fn tool_exec_auto_report
-        pub fn challenge_report
+        pub fn tool_exec_req               // Request audit tool execution
+        pub fn tool_exec_cancel_invalid    // Cancel request - to be improved in Milestone 2
+        pub fn tool_exec_auto_report       // Record the automated tool's output - to be improved in Milestone 2
+        pub fn challenge_report            // Allows challenging an audit report - to be improved in Milestone 2
 
-        pub fn sign_up
-        pub fn update_profile
-        pub fn cancel_account
-        pub fn approve_auditor
-        pub fn game_result
+        pub fn sign_up                     // Signs up as auditor
+        pub fn update_profile              // Update the profile
+        pub fn cancel_account              // Cancel account
+        pub fn approve_auditor             // Approve auditor (otherwise they are not allowed to work)
+        pub fn game_result                 // Return ELO game's result
 ```
 
 Generating keccak256 hash on linux for auditor pallet testing
@@ -54,3 +54,7 @@ For on-chain testing after compiling and running qdao-node and communicating wit
 3. Try to approve `Ferdie` by `approve_auditor` through `Alice`. Call should be successful, since `Ferdie` has signed up now. Second call by `Alice` should fail, since every applicant can't receive two approvals by the same user.
 4. Approval by `Bob` and `Charlie` should work.
 5. Since now `Ferdie` obtained auditor status, further attempts to approve `Ferdie` should fail. Especially `Dave` will not be able to approve `Ferdie`, since `Ferdie` already received three approvals.
+
+## Testing the tool execution
+
+After the full node is running, you can test the execution of tools by calling the `tool_exec_req` function. This feature needs to be accessible in Milestone1 and more access control is to be added in Milestone2.
