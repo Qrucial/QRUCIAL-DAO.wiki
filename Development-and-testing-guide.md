@@ -65,7 +65,7 @@ $ keccak256 < exotestflipper.tar
 0xa03f6ba3eb8141f0f8daee4ea016d4144f44fc4cba9e7477a4c1f041aaeb6c38
 ```
 
-1. Exosysd monitors the execution of `tool_exec_req` extrinsic. When it is called successfully, the off-chain tool execution gets requested by exosysd. The url parameter is the file provided for audit and the hash it the keccak256 hash of it.
+1. Exosysd monitors the execution of `tool_exec_req` extrinsic. When it is called successfully, the off-chain tool execution gets requested by exosysd. The url parameter is the file provided for audit and the hash it the keccak256 hash of it. If you send this extrinsic two times, the second should fail as the security audit's unique identifier is the audit file's keccak256 hash itself.
 2. After successful call of `tool_exec_req`, Exosysd passes the url and the hash to `exotool.sh`.
 3. `exotool.sh` runs `exec_audit` takes the output, executes the default tool `cargo audit` (this tool will be replaced in M2).
 4. `lar.py` sends a notification extrinsic to QDAO blockchain through `notify_logger` call. This includes the hash and the result of the tool execution. With this the execution logic finishes.
