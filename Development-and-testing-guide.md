@@ -57,9 +57,25 @@ For on-chain testing after compiling and running qdao-node and communicating wit
 
 ## Testing the tool execution
 
-After the full node is running, you can test the execution of tools by calling the `tool_exec_req` function. This feature needs to be accessible in Milestone1 and more access control is to be added in Milestone2.
+After the full node is running, you can test the execution of tools by calling the `tool_exec_req` function.
 
 1. Exosysd monitors the execution of `tool_exec_req` extrinsic. When it is called successfully, the off-chain tool execution gets requested by exosysd. The url parameter is the file provided for audit and the hash it the keccak256 hash of it.
 2. After successful call of `tool_exec_req`, Exosysd passes the url and the hash to `exotool.sh`.
 3. `exotool.sh` runs `exec_audit` takes the output, executes the default tool `cargo audit` (this tool will be replaced in M2).
 4. `lar.py` sends a notification extrinsic to QDAO blockchain through `notify_logger` call. This includes the hash and the result of the tool execution. With this the execution logic finishes.
+
+The extrinsics `tool_exec_cancel_invalid` will be used to cancel invalid executions, but this extrinsic might be removed as the blockchain itself doesn't have direct control over the execution (exosysd and exotool do). We will test it in M2 for the best possible solution.
+
+The `tool_exec_auto_report` extrinsic is used by `lar.py` to report on the status of audits. At this moment this can be called manually as well from the frontend.
+
+The `challenge_report` provides option for the auditors to challenge each other. This is a feature to be improved in M2.
+
+Overall, the execution flow is the following:
+```
+ExoSysD is monitoring continously and lar.py is running as the logger.
+
+Flow:
+    Audit request success --> ExoSysD calls ExoTool for execution of automated audit
+    ExoTool handles the automated execution and reports the status to lar.py
+    lar.py logs the event and sends an extrinsic to the blockchain about the status.
+```
