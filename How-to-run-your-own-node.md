@@ -23,10 +23,10 @@ docker build . -t "qdao:V0.3"
 docker images
 
 # Running the docker image
-docker run --name=qdao_testing <image_name>
+docker run -it --name=qdao_testing <image_name>
 
 # Running the docker image with publishing WSS port. Only run this or the previous command based on your network needs.
-docker run --publish target=9944,published=127.0.0.1:9944,protocol=tcp --name=qdao_testing <image name>
+docker run -it --publish target=9944,published=127.0.0.1:9944,protocol=tcp --name=qdao_testing <image name>
 
 # Access the shell of the running node
 docker exec -it qdao_testing bash
