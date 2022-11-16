@@ -57,7 +57,13 @@ For on-chain testing after compiling and running qdao-node and communicating wit
 
 ## Testing the tool execution
 
-After the full node is running, you can test the execution of tools by calling the `tool_exec_req` function.
+After the full node is running, you can test the execution of tools by calling the `tool_exec_req` function. You can use [https://v-space.hu/s/exotestflipper.tar](https://v-space.hu/s/exotestflipper.tar) and [https://v-space.hu/s/exotest.tar](https://v-space.hu/s/exotest.tar) files for testing. Hashes are the following:
+```
+$ keccak256 < exotest.tar
+0x3e2d46f07bb14bab9d623e426246ee8115f2669fa04745e51a00e18446e47df7
+$ keccak256 < exotestflipper.tar
+0xa03f6ba3eb8141f0f8daee4ea016d4144f44fc4cba9e7477a4c1f041aaeb6c38
+```
 
 1. Exosysd monitors the execution of `tool_exec_req` extrinsic. When it is called successfully, the off-chain tool execution gets requested by exosysd. The url parameter is the file provided for audit and the hash it the keccak256 hash of it.
 2. After successful call of `tool_exec_req`, Exosysd passes the url and the hash to `exotool.sh`.
