@@ -25,7 +25,7 @@ docker images
 # Running the docker image
 docker run --name=qdao_testing <image_name>
 
-# Running the docker image with exposing port. Only run this or the previous command based on what you need.
+# Running the docker image with publishing WSS port. Only run this or the previous command based on your network needs.
 docker run --name=qdao_testing <image_name> --expose=9944
 
 # Access the shell of the running node
