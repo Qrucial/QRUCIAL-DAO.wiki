@@ -19,11 +19,14 @@ You only need docker to be installed. Everything else will be running inside the
 git clone https://github.com/Qrucial/QRUCIAL-DAO
 cd QRUCIAL-DAO/docker/files
 git checkout milestone1
-docker build .  -t "qdao:V0.3"
+docker build . -t "qdao:V0.3"
 docker images
 
 # Running the docker image
 docker run --name=qdao_testing <image_name>
+
+# Running the docker image with exposing port. Only run this or the previous command based on what you need.
+docker run --name=qdao_testing <image_name> --expose=9944
 
 # Access the shell of the running node
 docker exec -it qdao_testing bash
@@ -71,9 +74,14 @@ tmux a -t qdao-api
 
 ## How to stop the node
 ```
+# Stop services individually
 killall qdao-node
 killall qdao-exosysd
 killall lar.py
+
+# Stop docker container
+docker ps
+docker stop <container id>
 ```
 
 ## Using the nodes, testing and development
