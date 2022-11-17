@@ -2,6 +2,8 @@
 
 QRUCIAL DAO is a system the provides automated and manual auditing services to its users, in a fully transparent system and with a responsible disclosure mechanism.
 
+If you have questions or need assistance, please join our Matrix: [https://matrix.to/#/#qdao_dev_pub:matrix.org](https://matrix.to/#/#qdao_dev_pub:matrix.org)
+
 ## ToC
 
 * [Introduction and project overview](https://github.com/Qrucial/QRUCIAL-DAO/wiki)
