@@ -4,7 +4,7 @@
 
 ```OS: Linux
 CPU: 64-bit, 2+ cores (eg. from AMD Ryzen 3 and Intel i3)
-RAM: 8GB RAM, DDR3-1333
+RAM: 16GB RAM, DDR3-1333
 Storage: 64GB+ 
 GPU: Not needed.
 Environment: Non-root user.
@@ -39,9 +39,11 @@ On Debian based systems, eg. Ubuntu, you need to have the following installed:
 
 ```
 sudo apt update
-sudo apt-get install tmux git curl python3 docker-ce protobuf-compiler
+sudo apt-get install tmux git curl python3 docker-ce protobuf-compiler gcc clang libssl-dev llvm libudev-dev make
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 cargo install keccak256-cli
+rustup install nightly
+rustup default nightly
 ```
 
 We have prepared "node-setup.sh" to automate building a QDAO node. Right now, this script will deploy a local dev node on the machine you are running it on. Execute the following command to start:
