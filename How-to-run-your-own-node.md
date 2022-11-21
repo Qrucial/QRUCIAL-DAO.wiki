@@ -46,7 +46,7 @@ rustup install nightly
 rustup default nightly
 ```
 
-We recommend to create a "qdao" user in your Linux system and run the services with that user. We are using $HOME as a base directory for the system.
+We recommend to create a `qdao` user in your Linux system and run the services with that user. We are using $HOME as a base directory for the system. That also means `/home/qdao` needs to have execution privileges for binaries.
 
 We have prepared "node-setup.sh" to automate building a QDAO node. Right now, this script will deploy a local dev node on the machine you are running it on. Execute the following command to start:
 
