@@ -39,11 +39,13 @@ On Debian based systems, eg. Ubuntu, you need to have the following installed:
 
 ```
 sudo apt update
-sudo apt-get install tmux git curl python3 docker-ce protobuf-compiler gcc clang libssl-dev llvm libudev-dev make
+sudo apt-get install tmux git curl python3 docker-ce protobuf-compiler gcc clang libssl-dev llvm libudev-dev make build-essential
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 cargo install keccak256-cli
 rustup install nightly
-rustup default nightly
+rustup default stable
+rustup update
+rustup target add wasm32-unknown-unknown --toolchain nightly
 ```
 
 We recommend to create a `qdao` user in your Linux system and run the services with that user. We are using $HOME as a base directory for the system. That also means `/home/qdao` needs to have execution privileges for binaries.
