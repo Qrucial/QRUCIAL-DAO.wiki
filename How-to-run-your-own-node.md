@@ -1,4 +1,4 @@
-# Running your QDAO node (dev release)
+# Running your QDAO node (beta release)
 
 ## Minimum system requirements for dev release
 
@@ -10,7 +10,7 @@ GPU: Not needed.
 Environment: Non-root user.
 ```
 
-## Running test node using docker (limited performance)
+## Option 1: Running node using docker (limited performance)
 
 You only need docker to be installed. Everything else will be running inside the container. If you want to expose ports, you need the `--expose` option, eg. `--expose=9944` at the docker run command.
 
@@ -33,7 +33,7 @@ docker exec -it qdao_testing bash
 ```
 
 
-## Prepare and start the full node
+## Option 2: Prepare and start a full node
 
 On Debian based systems, eg. Ubuntu, you need to have the following installed:
 
