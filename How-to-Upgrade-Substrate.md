@@ -52,6 +52,9 @@ Finally we cherry-pick this last commit onto the currect codebase of the QRUCIAL
 Obviously you will get conflicts. You need to resolve them, a 3-way merge tool is preferred for that. After all of that, you will need to add the resolved files to the staging and finish the cherry-pick:
 
 - Resolve conflicts
+  - This is where you need to use your brain a lot.
+  - Let me share a secret here: We started off using the `node-template` runtime from Substrate (crate name is `node-template-runtime`), but there are a few lines related to `weight_v2` that are taken from the `node` runtime (crate name is `kitchensink-runtime`). Sorry, taking over and adjusting those lines is a manual step.
+  - Take your time, try to compile and run the tests locally when you think you are ready!
 - `git add .`
 - `git cherry-pick --continue`
 
