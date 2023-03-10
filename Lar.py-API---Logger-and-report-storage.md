@@ -17,3 +17,5 @@ HTTP API.
 - Input coming from ExoTool
 - Extrinsics are sent to ExoSys
 - External users can request reports through the HTTP service.
+
+## API requests
