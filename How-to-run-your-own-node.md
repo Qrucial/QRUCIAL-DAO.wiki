@@ -30,6 +30,8 @@ docker run -it --publish target=9944,published=127.0.0.1:9944,protocol=tcp --nam
 
 # Access the shell of the running node
 docker exec -it qdao_testing bash
+
+# TBA Run the frontend (TBD separarately or inside docker and publish port?)
 ```
 
 
@@ -38,15 +40,21 @@ docker exec -it qdao_testing bash
 On Debian based systems, eg. Ubuntu, you need to have the following installed:
 
 ```
+# Debian packages
 sudo apt update
 sudo apt-get install tmux git curl python3 python3-pip docker-ce protobuf-compiler gcc clang libssl-dev llvm libudev-dev make build-essential
 pip3 install Flask substrate-interface
+# Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 cargo install keccak256-cli
 rustup install nightly
 rustup default stable
 rustup update
 rustup target add wasm32-unknown-unknown --toolchain nightly
+# Frontend
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+nvm install node
+npm install --global yarn
 ```
 
 We recommend to create a `qdao` user in your Linux system and run the services with that user. We are using $HOME as a base directory for the system. That also means `/home/qdao` needs to have execution privileges for binaries.
