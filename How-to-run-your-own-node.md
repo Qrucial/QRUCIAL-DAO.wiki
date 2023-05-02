@@ -42,7 +42,7 @@ On Debian based systems, eg. Ubuntu, you need to have the following installed:
 ```
 # Debian packages
 sudo apt update
-sudo apt-get install tmux git curl python3 python3-pip docker-ce protobuf-compiler gcc clang libssl-dev llvm libudev-dev make build-essential
+sudo apt-get install tmux git curl python3 python3-pip protobuf-compiler gcc clang libssl-dev llvm libudev-dev make build-essential ca-certificates gnupg
 pip3 install Flask substrate-interface
 # Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -51,6 +51,16 @@ rustup install nightly
 rustup default stable
 rustup update
 rustup target add wasm32-unknown-unknown --toolchain nightly
+# Docker for exosys / https://docs.docker.com/engine/install/debian/
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+echo \
+  "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \
+  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 # Frontend
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 nvm install node
