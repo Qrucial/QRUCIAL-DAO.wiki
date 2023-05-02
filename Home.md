@@ -13,4 +13,3 @@ If you have questions or need assistance, please join our Matrix: [https://matri
 * [QDAO Topology](https://github.com/Qrucial/QRUCIAL-DAO/wiki/QDAO-Topology)
 * [How to run your node](https://github.com/Qrucial/QRUCIAL-DAO/wiki/How-to-run-your-own-node)
 * [Dev and testing guide](https://github.com/Qrucial/QRUCIAL-DAO/wiki/Development-and-testing-guide)
-* How to contribute - TBA ra33it0
