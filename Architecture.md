@@ -38,3 +38,26 @@ ExoSys is responsible for the following:
 - Make each started container have a unique hash based on the current thing that needs to be audited.
   - this would allow us to easily run many in parallel and see what container is working on what file.
   - something like: `XTPATH=audit_files/"$HASH""_$(date +%s)"` where HASH = a 512sha hash of the file.
+
+
+# Lar.py - API - Logger and report storage
+
+## What is it?
+
+HTTP API.
+
+## What does it do?
+
+1. The logger gets notified by ExoTool about audit results: success or fail and the details.
+
+2. Stores the results in json format.
+
+3. Sends extrinsics to ExoSys.
+
+4. Provides the reports through HTTP service.
+
+## How does it connect to other parts of the system?
+
+- Input coming from ExoTool
+- Extrinsics are sent to ExoSys
+- External users can request reports through the HTTP service.
