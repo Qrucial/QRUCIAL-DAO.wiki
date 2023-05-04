@@ -18,7 +18,7 @@ You only need docker to be installed. Everything else will be running inside the
 # Building the docker image (Main branch)
 git clone https://github.com/Qrucial/QRUCIAL-DAO
 cd QRUCIAL-DAO/docker/files
-git checkout milestone1
+git checkout milestone2
 docker build . -t "qdao:V0.3"
 docker images
 
