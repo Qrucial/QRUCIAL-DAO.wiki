@@ -2,7 +2,7 @@
 
 ExoSys is responsible for the following:
 * Handle audit requests
-* Handle the QRD coin payments
+* Handle the QRD coin transactions
 * Mint the non-transferrable dynamic NFTs of audits
 * Uses QDAO's main storage
 * Work together with the audit pallet
