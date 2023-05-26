@@ -19,7 +19,7 @@ ExoSys is responsible for the following:
 - docker
 - docker compose (might be useful to have this too, would possibly remove some user errors)
 
-## Installation
+## Standalone run
 
 1.  git clone the repo `https://github.com/Qrucial/QRUCIAL-DAO.git`
 2.  cd into `./QRUCIAL-DAO/exotools/` directory
@@ -34,9 +34,8 @@ ExoSys is responsible for the following:
     - this runs the same script and shows the output in the terminal
 7.  to execute specific commands run `docker exec <...>`
 
----
 
-## Experimental ideas
+## ExoTool Experimental ideas
 
 - If we want to run many of these containers in parallel we might have to worry about performance at some point. I believe that using `docker <pause/unpause>` would be the best solution _as far as we know_, but to do this we would have to have some sort of scheduler that monitors resource usage and pauses/unpauses accordingly
 - Make each started container have a unique hash based on the current thing that needs to be audited.
@@ -44,7 +43,7 @@ ExoSys is responsible for the following:
   - something like: `XTPATH=audit_files/"$HASH""_$(date +%s)"` where HASH = a 512sha hash of the file.
 
 
-# Lar.py - API - Logger and report storage
+# Lar.py - API - Event forwarder, reporter and storage
 
 ## What is it?
 
@@ -52,7 +51,7 @@ HTTP API.
 
 ## What does it do?
 
-1. The logger gets notified by ExoTool about audit results: success or fail and the details.
+1. The logger gets notified by ExoTool about audit results: success or fail, details. It sends an extrinsic to the blockchain node about the result, using the the ExoTool SS58 key.
 
 2. Stores the results in json format.
 
@@ -65,3 +64,27 @@ HTTP API.
 - Input coming from ExoTool
 - Extrinsics are sent to ExoSys
 - External users can request reports through the HTTP service.
+
+# Audit reporting and challenging, reputation system
+
+1 QRD = 1 MUNIT
+
+## Logic
+
+1. User with QRD requests the audit:
+    - URL to tar package, including the project to be audited
+    - Hash of the package for verification (for small packages we'll experiment with hashing on the FE)
+2. The QDAO node triggers an event which is caught by the ExoSys Daemon
+3. The Deamon initiates the auditor srcipt, which is utilizing docker to run all tools
+4. When OffChain execution finishes, lar.py is called and results are sent to it.
+5. Lar.py sends saves the logs, the report files and sends an extrinsic to the blockchain about the result:
+    - Success
+    - Invalid (in this case, 80% of the QRD is returned to the requestor, 20% is burned)
+6. The result meta is saved onchain. Files are stored by on Lar.py instances.
+7. The result can be immediately challenged by other auditors:
+    - Another auditor whose score is above 700 can challenge anyone, risking reputation and 100 QRD
+    - A link and a hash needs to be sent along with the challenge request:
+        - Link to the information package about the claims, eg. what is wrong or missing in a .txt document
+        - Hash of the information package
+    - The report challenge is live until council decides to close it
+    - ELO score is counted based on the result
