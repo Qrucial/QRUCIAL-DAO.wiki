@@ -92,6 +92,6 @@ HTTP API.
     - Another auditor whose score is above 700 can challenge anyone, risking reputation and 100 QRD
     - A link and a hash needs to be sent along with the challenge request:
         - Link to the information package about the claims, eg. what is wrong or missing in a .txt document
-        - Hash of the information package
+        - Audit hash, Auditor to be challenged, vulnerability ID, patch(remove, add, modify)
     - The report challenge is live until council decides to close it
     - ELO score is counted based on the result
