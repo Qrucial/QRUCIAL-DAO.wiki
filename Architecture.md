@@ -75,10 +75,17 @@ HTTP API.
     - URL to tar package, including the project to be audited
     - Hash of the package for verification (for small packages we'll experiment with hashing on the FE)
 2. The QDAO node triggers an event which is caught by the ExoSys Daemon
-3. The Deamon initiates the auditor srcipt, which is utilizing docker to run all tools
-4. When OffChain execution finishes, lar.py is called and results are sent to it.
+3. The Deamon initiates the auditor srcipt (exotool.sh), which is utilizing docker to run all tools
+4. When OffChain execution finishes, lar.py receives an API POST from exotool.sh and sends the results to it.
 5. Lar.py sends saves the logs, the report files and sends an extrinsic to the blockchain about the result:
-    - Success
+    - Success, call params:
+        - Review hash
+        - Type: automated or manual testing
+        - Vulnerabilities
+            - Risk score (u8, 0-9 misc, 10-19 low, 20-29 medium, 30-39 high, 40-49 critical)
+            - Classification enum (u16, eg. 1 is Reentrancy, 0 is custom and to be classified)
+                - Solidity example: https://github.com/crytic/slither#detectors
+            - Description (max 4kiB text)
     - Invalid (in this case, 80% of the QRD is returned to the requestor, 20% is burned)
 6. The result meta is saved onchain. Files are stored by on Lar.py instances.
 7. The result can be immediately challenged by other auditors:
