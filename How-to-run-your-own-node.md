@@ -45,7 +45,7 @@ On Debian based systems, eg. Ubuntu, you need to have the following installed:
 ```
 # Debian packages
 sudo apt update
-sudo apt-get install tmux git curl python3 python3-pip protobuf-compiler gcc clang libssl-dev llvm libudev-dev make build-essential ca-certificates gnupg
+sudo apt-get install tmux git curl python3 python3-pip protobuf-compiler gcc clang libssl-dev llvm libudev-dev make build-essential ca-certificates gnupg -y
 pip3 install Flask substrate-interface
 # Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -62,6 +62,9 @@ echo \
   "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \
   "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+# If not qdao user already, add it to docker group
+# sudo groupadd docker
+# sudo usermod -aG docker qdao
 sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 # Frontend
