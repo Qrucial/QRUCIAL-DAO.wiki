@@ -38,7 +38,9 @@ yarn start
 ```
 
 
-## Option 2: Prepare and start a full node
+## Option 2: Run a full node
+
+### Prepare the system
 
 On Debian based systems, eg. Ubuntu, you need to have the following installed:
 
@@ -75,13 +77,22 @@ npm install --global yarn
 
 We recommend to create a `qdao` user in your Linux system and run the services with that user. We are using $HOME as a base directory for the system. That also means `/home/qdao` needs to have execution privileges for binaries.
 
-We have prepared "node-setup.sh" to automate building a QDAO node. Right now, this script will deploy a local dev node on the machine you are running it on. Execute the following command to start:
+### Compile and run the full node system
+
+We have prepared "node-setup.sh" to automate building a full QDAO node. Right now, this script will deploy a local dev node on the machine you are running it on. Execute the following command to start:
 
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/Qrucial/QRUCIAL-DAO/milestone2/node-setup.sh | bash
 ```
 
 ## Check if the node is running
+
+### Check automatically
+```
+python3 node-health-check.py
+```
+
+### Check manually
 ```
 tmux ls && echo "" && ps a|egrep "qdao|lar.py"
 ```
