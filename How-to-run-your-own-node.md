@@ -12,7 +12,7 @@ Environment: Non-root user.
 
 ## Option 1: Running node using docker (limited performance)
 
-You only need docker to be installed. Everything else will be running inside the container. If you want to expose ports, you need the `--expose` option, eg. `--expose=9944` at the docker run command.
+You only need docker and npm/yarn to be installed. Everything else will be running inside the container. If you want to expose ports, you need the `--expose` option, eg. `--expose=9944` at the docker run command.
 
 ```
 # Building the docker image (Main branch)
@@ -31,7 +31,10 @@ docker run -it --publish target=9944,published=127.0.0.1:9944,protocol=tcp --nam
 # Access the shell of the running node
 docker exec -it qdao_testing bash
 
-# TBA Run the frontend (TBD separarately or inside docker and publish port?)
+# Run the frontend
+cd ../../frontend/substrate-front-end-template
+yarn install
+yarn start
 ```
 
 
